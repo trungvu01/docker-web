@@ -1,0 +1,6 @@
+ARG BASE_IMAGE=pam/web:request-v7-rc8
+FROM pam/lina:asset-requests-v7-final AS lina
+FROM ${BASE_IMAGE}
+RUN test -s /opt/lina/index.html && rm -rf /opt/lina
+COPY --from=lina /opt/lina/ /opt/lina/
+RUN test -s /opt/lina/index.html
