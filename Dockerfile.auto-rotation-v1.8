@@ -1,0 +1,10 @@
+FROM pam/lina:auto-rotation-v1.8 AS lina
+
+FROM pam/web:asset-requests-v7-final
+
+RUN test -s /opt/lina/index.html \
+    && rm -rf /opt/lina
+
+COPY --from=lina /opt/lina/ /opt/lina/
+
+RUN test -s /opt/lina/index.html

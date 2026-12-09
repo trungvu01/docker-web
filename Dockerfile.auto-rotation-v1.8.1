@@ -1,0 +1,8 @@
+FROM pam/lina:auto-rotation-v1.8.1 AS lina
+FROM pam/web:auto-rotation-v1.8
+
+RUN rm -rf /opt/lina
+
+COPY --from=lina /opt/lina/ /opt/lina/
+
+RUN test -s /opt/lina/index.html
